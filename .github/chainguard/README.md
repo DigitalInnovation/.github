@@ -5,6 +5,14 @@ Actions workflows. They require identity/security-owner review before merge.
 Merging into the policy repository may activate issuance immediately if the
 service already reads this location. Do not merge merely to test the policy.
 
+**Current validation blocker (observed 2026-12-11):** the deployed M&S `Trust
+Policy Validation` check rejects `repository_ids` and `caller_repository` as
+unknown fields. The upstream Octo STS schema is newer than the deployed validator.
+This PR intentionally retains the requested least-privilege policies; do not
+remove target scoping or fall back to caller-selected cross-repository access to
+make the check pass. Resolve the STS version/capability gap with its service owner
+before merging or activating either identity.
+
 ## Separate permissions and targets
 
 | Identity | Caller | Target | Permissions |
